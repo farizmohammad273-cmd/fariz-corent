@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rumah Sewa Selangor | Fariz | CoRent</title>
+<meta name="claude:search" content="Senarai rumah dan kondo untuk disewa di Shah Alam, Klang, PJ, Puchong, Cyberjaya, Putrajaya dan Bangi. Pelawat tapis ikut kawasan, harga dan bilik, lihat gambar, dan tekan butang WhatsApp untuk bertanya tentang setiap unit. Gaya katalog hartanah dengan kad bergambar, jalur oren dan tipografi tebal.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;800&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#121212);--ink:light-dark(#15171a,#f2f0ed);--mut:light-dark(#5b6067,#a9adb3);--line:light-dark(#e6e3df,#2a2a2a);--card:light-dark(#ffffff,#1b1b1b);--brand:light-dark(#e8572a,#d9501f);--brandink:#ffffff;--chip:light-dark(#f4f1ed,#242424);--wa:light-dark(#128c4a,#1fa85a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Instrument Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Archivo,system-ui,sans-serif;line-height:1.05;margin:0}
+a{color:inherit}
+.wrap{max-width:1240px;margin:0 auto;padding:0 20px}
+button,select{font:inherit;font-size:16px}
+:focus-visible{outline:3px solid var(--brand);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+
+<style>
+.hero{background:var(--brand);color:var(--brandink);padding:28px 0 24px}
+.brand{font:800 14px/1 Archivo,sans-serif;letter-spacing:.02em;opacity:.95}
+.hero h1{font-size:clamp(32px,6vw,52px);margin:14px 0 10px;max-width:16ch}
+.hero p{margin:0;max-width:60ch;font-size:17px}
+.hero .cta{display:inline-flex;align-items:center;gap:8px;margin-top:18px;background:#fff;color:#15171a;text-decoration:none;font-weight:600;padding:12px 18px;border-radius:999px;min-height:44px}
+.hero small{display:block;margin-top:8px;opacity:.9;font-size:14px}
+</style>
+<header class="hero">
+  <div class="wrap">
+    <div class="brand">Fariz | CoRent</div>
+    <h1>Rumah sewa sekitar Shah Alam &amp; Lembah Klang</h1>
+    <p><span id="count">15</span> unit sedia untuk disewa. Tapis ikut kawasan dan bajet, kemudian tekan WhatsApp untuk tanya atau buat temujanji viewing.</p>
+    <a class="cta" id="topwa" href="https://wa.me/601133363070">WhatsApp Fariz</a>
+    <small>011-3336 3070</small>
+  </div>
+</header>
+
+<style>
+.filters{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+.frow{display:flex;gap:8px;overflow-x:auto;padding:12px 0 6px;scrollbar-width:none}
+.frow::-webkit-scrollbar{display:none}
+.chip{flex:none;border:1px solid var(--line);background:var(--chip);color:var(--ink);border-radius:999px;padding:0 16px;min-height:40px;cursor:pointer}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.selects{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;padding:6px 0 12px}
+.selects label{font-size:13px;color:var(--mut);display:grid;gap:2px}
+.selects select{min-height:44px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);padding:0 10px}
+</style>
+<nav class="filters" aria-label="Tapis listing">
+  <div class="wrap">
+    <div class="frow" id="areas" role="group" aria-label="Kawasan"></div>
+    <div class="selects">
+      <label>Bajet sebulan
+        <select id="price">
+          <option value="">Semua harga</option>
+          <option value="0-1500">Bawah RM1,500</option>
+          <option value="1501-2000">RM1,501 – RM2,000</option>
+          <option value="2001-99999">Atas RM2,000</option>
+        </select>
+      </label>
+      <label>Bilik
+        <select id="beds">
+          <option value="">Semua</option>
+          <option value="1">1 bilik</option>
+          <option value="2">2 bilik</option>
+          <option value="3">3 bilik</option>
+          <option value="4">4 bilik ke atas</option>
+        </select>
+      </label>
+      <label>Susun
+        <select id="sort">
+          <option value="">Kawasan pilihan</option>
+          <option value="asc">Harga rendah dulu</option>
+          <option value="desc">Harga tinggi dulu</option>
+        </select>
+      </label>
+    </div>
+  </div>
+</nav>
+
+<style>
+main{padding:22px 0 40px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:20px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden;display:flex;flex-direction:column}
+.ph{position:relative}
+.strip{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;aspect-ratio:4/3;background:var(--chip);scrollbar-width:none}
+.strip::-webkit-scrollbar{display:none}
+.strip img{flex:0 0 100%;width:100%;height:100%;object-fit:cover;scroll-snap-align:start}
+.nav{position:absolute;top:50%;transform:translateY(-50%);width:40px;height:40px;border-radius:50%;border:0;background:rgba(0,0,0,.55);color:#fff;cursor:pointer;font-size:20px;line-height:1}
+.nav.p{left:8px}.nav.n{right:8px}
+.code{position:absolute;left:10px;top:10px;background:var(--brand);color:#fff;font:800 13px/1 Archivo,sans-serif;padding:7px 10px;border-radius:8px}
+.cnt{position:absolute;right:10px;bottom:10px;background:rgba(0,0,0,.6);color:#fff;font-size:13px;padding:4px 9px;border-radius:999px}
+.body{padding:16px;display:flex;flex-direction:column;gap:10px;flex:1}
+.price{font:800 28px/1 Archivo,sans-serif}
+.price span{font:500 14px "Instrument Sans",sans-serif;color:var(--mut)}
+.tag{display:inline-block;margin-left:6px;font:600 12px "Instrument Sans",sans-serif;color:var(--brand);vertical-align:middle}
+.card h3{font-size:20px}
+.loc{color:var(--mut);font-size:15px;margin-top:-4px}
+.specs{display:flex;flex-wrap:wrap;gap:6px}
+.specs span{background:var(--chip);border-radius:8px;padding:4px 9px;font-size:14px}
+.avail{font-size:14px;font-weight:600}
+.card ul{margin:0;padding-left:18px;font-size:15px;color:var(--ink)}
+.terms{font-size:13px;color:var(--mut)}
+.wa{margin-top:auto;display:flex;align-items:center;justify-content:center;gap:8px;min-height:48px;border-radius:12px;background:var(--wa);color:#fff;text-decoration:none;font-weight:600}
+.empty{padding:40px 0;text-align:center;color:var(--mut)}
+</style>
+<main>
+  <div class="wrap">
+    <p id="shown" class="terms" aria-live="polite"></p>
+    <div class="grid" id="list"></div>
+    <p class="empty" id="empty" hidden>Tiada unit dalam tapisan ini. Cuba kawasan atau bajet lain, atau WhatsApp Fariz untuk unit yang belum disenaraikan.</p>
+  </div>
+</main>
+
+<style>
+footer{background:var(--ink);color:var(--bg);padding:28px 0}
+footer h2{font-size:26px;margin-bottom:8px}
+footer p{margin:6px 0;max-width:65ch}
+footer .cta2{display:inline-flex;margin-top:12px;background:var(--brand);color:#fff;text-decoration:none;font-weight:600;padding:12px 18px;border-radius:999px;min-height:44px;align-items:center}
+footer small{display:block;margin-top:16px;opacity:.75;font-size:13px}
+</style>
+<footer>
+  <div class="wrap">
+    <h2>Tak jumpa yang sesuai?</h2>
+    <p>Beritahu kawasan, bajet dan tarikh masuk anda. Fariz akan carikan unit yang padan, termasuk unit yang belum disenaraikan di sini.</p>
+    <a class="cta2" href="https://wa.me/601133363070?text=Salam%20Fariz%2C%20saya%20sedang%20cari%20rumah%20sewa.%20Kawasan%3A%20%0ABajet%3A%20%0ATarikh%20masuk%3A%20">WhatsApp: 011-3336 3070</a>
+    <small>Fariz | CoRent · Harga dan ketersediaan tertakluk kepada pengesahan semasa viewing.</small>
+  </div>
+</footer>
+
+<script>
+{
+const WA='601133363070';
+const L=[
+ {c:'R009',t:'Subang Impian U10',a:'Shah Alam',g:'Shah Alam',type:'Teres 2 tingkat',p:1700,nego:1,b:4,ba:3,sq:1606,f:'Fully furnished',av:'1 Januari 2027',n:4,h:['Gated & guarded, hujung cul-de-sac yang sunyi','Sofa kulit recliner, dishwasher, peti ais 4 pintu, mesin basuh & dryer','3 aircond, karpet setiap bilik','2 km ke UiTM Puncak Perdana, 5 min ke DASH'],tm:'Minimum 1 tahun · Deposit 2+1, utiliti 1 bulan'},
+ {c:'R003',t:'Embayu @ Damansara West',a:'Shah Alam',g:'Shah Alam',type:'Kondominium',p:2400,nego:1,b:3,ba:2,sq:1100,f:'Fully furnished',av:'Januari 2027',n:5,h:['Tingkat 8, 2 parking','Dapur diubah suai dengan kitchen island, plaster ceiling','3 aircond, peti ais, mesin basuh, balkoni luas','Dekat UniKL MIAT & Lapangan Terbang Subang'],tm:'Terbuka untuk rakyat tempatan & warga asing'},
+ {c:'R006',t:'Dian Residency, Seksyen 13',a:'Shah Alam',g:'Shah Alam',type:'Kondominium',p:2350,b:3,ba:2,sq:810,f:'Partially furnished',av:'1 Januari 2027',n:4,h:['Sewa termasuk maintenance fee','Kawasan bebas banjir, 2 parking','Infinity pool, gym, BBQ, bilik parcel','Dekat AEON Shah Alam, Stadium & LRT3'],tm:'Minimum 1 tahun · Deposit 2+1 · Tiada haiwan, tidak merokok'},
+ {c:'R005',t:'Bukit Subang',a:'Shah Alam',g:'Shah Alam',type:'Teres 2 tingkat (end lot)',p:2600,b:0,ba:0,sq:1800,f:'Partially furnished',av:'Hubungi untuk tarikh',n:4,h:['End lot menghadap kawasan hijau, tiada rumah depan','Fully extended, 6 aircond, 2 water heater','Sofa, set makan, peti ais, mesin basuh','5–8 min ke Elmina Lakeside Mall'],tm:''},
+ {c:'R004',t:'Suri Puteri Apartment, Seksyen 20',a:'Shah Alam',g:'Shah Alam',type:'Apartment',p:1700,nego:1,b:3,ba:2,sq:1300,f:'Partially furnished',av:'Hubungi untuk tarikh',n:4,h:['End lot, banyak cahaya semula jadi','Tingkat 7 (ada lif), balkoni menghadap kolam','2 parking sebelah-menyebelah','Dapur kering dengan kitchen island'],tm:''},
+ {c:'R008',t:'Pangsapuri Damai, Subang Bestari',a:'Shah Alam',g:'Shah Alam',type:'Apartment',p:1100,b:3,ba:2,sq:850,f:'Basic (ada sofa & kabinet TV)',av:'Disember 2026',n:4,h:['Tingkat 12, parking berbumbung','500 m ke SK Subang Bestari, 1 km ke MyMydin','Dekat HELP University','Akses GCE & NKVE'],tm:'Terbuka untuk rakyat tempatan & warga asing'},
+ {c:'R001',t:'Taman Klang Indah',a:'Klang',g:'Klang',type:'Teres 2 tingkat',p:1600,b:4,ba:3,sq:1500,f:'Partially furnished',av:'Masuk segera',n:4,h:['Full grill, boleh masak','Table top dapur, cooker hood & dapur gas','1 aircond (bilik utama)','Dekat Hospital Sentosa, ST Rosyam Mall, Techno Industrial Park'],tm:'Deposit 2+1, utiliti 1 bulan'},
+ {c:'R007',t:'Pacific Place, Ara Damansara',a:'Petaling Jaya',g:'PJ',type:'Kondominium',p:2200,b:2,ba:2,sq:925,f:'Partially furnished',av:'Masuk segera',n:4,h:['Aircond, peti ais, meja makan, kabinet dapur','Kolam, gym, squash, sauna & jacuzzi','Dekat LRT Ara Damansara & Lembah Subang','Evolve Mall, Citta Mall, Paradigm Mall'],tm:'Warganegara Malaysia sahaja'},
+ {c:'R010',t:'Neo Damansara, Damansara Perdana',a:'Petaling Jaya',g:'PJ',type:'Kondominium',p:1700,b:1,ba:1,sq:735,f:'Fully furnished',av:'Masuk segera',n:4,h:['Tingkat 21 dengan city view','2 aircond, katil queen, sofa, mesin basuh','Kolam, gym, sauna, surau','Dekat The Curve, IKEA & 1 Utama'],tm:'Minimum 2 tahun · Terbuka untuk rakyat tempatan & warga asing'},
+ {c:'R011',t:'LBS Skylake Residence, Putra Perdana',a:'Puchong',g:'Puchong',type:'Service residence',p:1700,b:2,ba:2,sq:883,f:'Fully furnished',av:'1 Januari 2027',n:4,h:['Internet termasuk dalam sewa','Tingkat tinggi, end lot, view terbuka','2 parking berbumbung, 2 aircond, 2 water heater','Akses terus ELITE, 25 min ke KLIA'],tm:'Deposit 2+1, utiliti ½ bulan'},
+ {c:'R012',t:'Casa Green, Cybersouth',a:'Cybersouth',g:'Cyberjaya & Putrajaya',type:'Teres 2 tingkat',p:2000,b:3,ba:3,sq:1545,f:'Partially furnished',av:'Masuk segera',n:3,h:['3 parking, dapur berasingan dengan countertop baru','Langsir di semua tingkap','Clubhouse, kolam, gym, gelanggang & taman tasik','Dekat DPULZE, IOI City Mall & Xiamen University'],tm:''},
+ {c:'R013',t:'Dwiputra Residence, Presint 15',a:'Putrajaya',g:'Cyberjaya & Putrajaya',type:'Kondominium',p:2500,b:3,ba:2,sq:0,f:'Fully furnished',av:'Hubungi untuk tarikh',n:4,h:['Semua bilik & ruang tamu beraircond','2 parking, balkoni view kolam','Kolam, gym, BBQ, minimart','Dekat Alamanda & Taman Rimba Alam'],tm:''},
+ {c:'R014',t:'Cerrado, Southville City',a:'Bangi',g:'Bangi',type:'Kondominium',p:1500,b:3,ba:2,sq:0,f:'Partially furnished',av:'Februari 2027',n:7,h:['Sewa RM1,500 nett, booking rendah','2 parking berbumbung, aircond, mesin basuh, langsir','Kabinet dapur, meja makan & kabinet TV','Kolam, gym, BBQ, taman permainan, security 24 jam','Mudah keluar ke Lebuhraya PLUS'],tm:''},
+ {c:'R015',t:'Residensi Adelia 1, Bangi Avenue',a:'Bangi',g:'Bangi',type:'Apartment',p:1400,b:3,ba:3,sq:1083,f:'Partially furnished (80%)',av:'Hubungi untuk tarikh',n:6,h:['Tingkat tinggi, tenang dan privasi','2 parking sebelah-menyebelah, 3 aircond, peti ais','Kabinet dapur, kabinet TV, wardrobe','Dekat UKM, USIM, KUIS, UNITEN & Bangi Wonderland','10 min ke Komuter Bangi & tol'],tm:''},
+ {c:'R016',t:'The Strata Townhouse, Bandar Puteri Bangi',a:'Bangi',g:'Bangi',type:'Townhouse (unit atas)',p:1600,b:3,ba:3,sq:1539,f:'Partially furnished',av:'Hubungi untuk tarikh',n:6,h:['Harga baru turun dari RM1,850','RM1,500 sebulan jika sewa 2 tahun','Townhouse 2 tingkat, tanah 1,742 sqft','Aircond, peti ais, sofa & set makan'],tm:'Deposit 2+1, utiliti ½ bulan'}
+];
+const AREAS=['Semua','Shah Alam','Klang','PJ','Puchong','Cyberjaya & Putrajaya','Bangi'];
+const $=i=>document.getElementById(i);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const rm=n=>'RM'+n.toLocaleString('en-MY');
+const msg=x=>`https://wa.me/${WA}?text=${encodeURIComponent(`Salam Fariz, saya berminat dengan ${x.c} (${x.t}, ${rm(x.p)}). Boleh saya tahu lebih lanjut dan buat temujanji viewing?`)}`;
+let area='Semua';
+$('areas').innerHTML=AREAS.map(a=>`<button class="chip" type="button" data-a="${esc(a)}" aria-pressed="${a===area}">${esc(a)} <span>${a==='Semua'?L.length:L.filter(x=>x.g===a).length}</span></button>`).join('');
+$('count').textContent=L.length;
+const card=x=>{
+ const imgs=Array.from({length:x.n},(_,i)=>`<img src="img/${x.c}-${i+1}.jpg" alt="${esc(x.t)} gambar ${i+1}" loading="lazy">`).join('');
+ const specs=[x.b?`${x.b} bilik`:'',x.ba?`${x.ba} bilik air`:'',x.sq?`${x.sq.toLocaleString('en-MY')} sqft`:'',x.f].filter(Boolean).map(s=>`<span>${esc(s)}</span>`).join('');
+ return `<article class="card" id="${x.c}">
+  <div class="ph"><div class="strip" tabindex="0" aria-label="Gambar ${esc(x.t)}">${imgs}</div>
+  <span class="code">${x.c}</span>
+  ${x.n>1?`<button class="nav p" type="button" aria-label="Gambar sebelum">‹</button><button class="nav n" type="button" aria-label="Gambar seterusnya">›</button>`:''}
+  <span class="cnt">1/${x.n}</span></div>
+  <div class="body">
+   <div class="price">${rm(x.p)}<span>/bulan</span>${x.nego?'<span class="tag">Boleh runding</span>':''}</div>
+   <h3>${esc(x.t)}</h3>
+   <div class="loc">${esc(x.type)} · ${esc(x.a)}</div>
+   <div class="specs">${specs}</div>
+   <div class="avail">Tarikh masuk: ${esc(x.av)}</div>
+   <ul>${x.h.map(s=>`<li>${esc(s)}</li>`).join('')}</ul>
+   ${x.tm?`<div class="terms">${esc(x.tm)}</div>`:''}
+   <a class="wa" href="${msg(x)}">WhatsApp tentang ${x.c}</a>
+  </div></article>`;
+};
+const order=['Shah Alam','Klang','PJ','Puchong','Cyberjaya & Putrajaya','Bangi'];
+let rows=[];
+function draw(){
+ const [lo,hi]=($('price').value||'0-999999').split('-').map(Number);
+ const bd=+$('beds').value||0, so=$('sort').value;
+ let r=L.filter(x=>(area==='Semua'||x.g===area)&&x.p>=lo&&x.p<=hi&&(!bd||(bd===4?x.b>=4:x.b===bd)));
+ r.sort(so==='asc'?(a,b)=>a.p-b.p:so==='desc'?(a,b)=>b.p-a.p:(a,b)=>order.indexOf(a.g)-order.indexOf(b.g));
+ $('list').innerHTML=r.map(card).join('');
+ $('empty').hidden=r.length>0;
+ $('shown').textContent=`Menunjukkan ${r.length} daripada ${L.length} unit`;
+ rows=r.map(x=>({Kod:x.c,Unit:x.t,Kawasan:x.a,Sewa:rm(x.p),Bilik:x.b||'Hubungi','Bilik air':x.ba||'Hubungi',Furnishing:x.f,'Tarikh masuk':x.av,WhatsApp:msg(x)}));
+}
+$('areas').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;area=b.dataset.a;document.querySelectorAll('#areas .chip').forEach(c=>c.setAttribute('aria-pressed',c===b));draw()});
+['price','beds','sort'].forEach(i=>$(i).addEventListener('change',draw));
+$('list').addEventListener('click',e=>{const b=e.target.closest('.nav');if(!b)return;const s=b.parentElement.querySelector('.strip');s.scrollBy({left:(b.classList.contains('n')?1:-1)*s.clientWidth,behavior:'smooth'})});
+$('list').addEventListener('scroll',e=>{const s=e.target;if(!s.classList||!s.classList.contains('strip'))return;const i=Math.round(s.scrollLeft/s.clientWidth)+1;s.parentElement.querySelector('.cnt').textContent=`${i}/${s.children.length}`},true);
+$('list').addEventListener('keydown',e=>{const s=e.target.closest('.strip');if(!s||!/Arrow(Left|Right)/.test(e.key))return;e.preventDefault();s.scrollBy({left:(e.key==='ArrowRight'?1:-1)*s.clientWidth,behavior:'smooth'})});
+addEventListener('claude:export',e=>e.detail.setRows('#list',rows));
+draw();
+}
+</script>
+</body>
+</html>
