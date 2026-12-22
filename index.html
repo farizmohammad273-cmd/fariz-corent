@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Rumah Sewa Selangor | Fariz | CoRent</title>
+<title>Rumah Sewa Selangor &amp; Wilayah | Fariz | CoRent</title>
 <meta name="claude:search" content="Senarai rumah dan kondo untuk disewa di Shah Alam, Klang, PJ, Puchong, Cyberjaya, Putrajaya dan Bangi. Pelawat tapis ikut kawasan, harga dan bilik, lihat gambar, dan tekan butang WhatsApp untuk bertanya tentang setiap unit. Gaya katalog hartanah dengan kad bergambar, jalur oren dan tipografi tebal.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;800&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
@@ -29,12 +29,18 @@ button,select{font:inherit;font-size:16px}
 .hero p{margin:0;max-width:60ch;font-size:17px}
 .hero .cta{display:inline-flex;align-items:center;gap:8px;margin-top:18px;background:#fff;color:#15171a;text-decoration:none;font-weight:600;padding:12px 18px;border-radius:999px;min-height:44px}
 .hero small{display:block;margin-top:8px;opacity:.9;font-size:14px}
+.steps{margin:14px 0 0;padding:14px 16px 14px 36px;max-width:60ch;background:rgba(255,255,255,.14);border-radius:14px;font-size:15px;display:grid;gap:4px}
 </style>
 <header class="hero">
   <div class="wrap">
     <div class="brand">Fariz | CoRent</div>
-    <h1>Rumah sewa sekitar Shah Alam &amp; Lembah Klang</h1>
-    <p><span id="count">34</span> unit sedia untuk disewa. Tapis ikut kawasan dan bajet, kemudian tekan WhatsApp untuk tanya atau buat temujanji viewing.</p>
+    <h1>Rumah Sewa Selangor &amp; Wilayah</h1>
+    <p><span id="count">16</span> unit sedia untuk disewa. Tapis ikut kawasan dan bajet.</p>
+    <ol class="steps" aria-label="Cara apply">
+      <li>Pilih unit dan ingat <b>kod listing</b> (contoh: <b>R001</b>).</li>
+      <li>Tekan <b>Apply</b> dan isi <b>tenant profile</b>.</li>
+      <li>Tunggu <b>1–2 hari</b> untuk jawapan daripada owner rumah.</li>
+    </ol>
     <a class="cta" id="topwa" href="https://wa.me/601133363070">WhatsApp Fariz</a>
     <small>011-3336 3070</small>
   </div>
@@ -105,7 +111,10 @@ main{padding:22px 0 40px}
 .avail{font-size:14px;font-weight:600}
 .card ul{margin:0;padding-left:18px;font-size:15px;color:var(--ink)}
 .terms{font-size:13px;color:var(--mut)}
-.wa{margin-top:auto;display:flex;align-items:center;justify-content:center;gap:8px;min-height:48px;border-radius:12px;background:var(--wa);color:#fff;text-decoration:none;font-weight:600}
+.acts{margin-top:auto;display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.wa,.apply{display:flex;align-items:center;justify-content:center;gap:8px;min-height:48px;border-radius:12px;color:#fff;text-decoration:none;font-weight:600;border:0;cursor:pointer;padding:0 10px;text-align:center}
+.wa{background:var(--wa)}
+.apply{background:var(--brand)}
 .empty{padding:40px 0;text-align:center;color:var(--mut)}
 </style>
 <main>
@@ -115,6 +124,41 @@ main{padding:22px 0 40px}
     <p class="empty" id="empty" hidden>Tiada unit dalam tapisan ini. Cuba kawasan atau bajet lain, atau WhatsApp Fariz untuk unit yang belum disenaraikan.</p>
   </div>
 </main>
+
+<style>
+dialog.ap{border:0;border-radius:18px;padding:0;width:min(580px,calc(100% - 20px));max-height:calc(100dvh - 20px);background:var(--card);color:var(--ink);overflow:auto}
+dialog.ap::backdrop{background:rgba(0,0,0,.6)}
+.aph{position:sticky;top:0;z-index:1;background:var(--card);border-bottom:1px solid var(--line);padding:16px 18px 12px;display:flex;gap:12px;align-items:flex-start}
+.aph h2{font-size:22px}
+.aph p{margin:4px 0 0;color:var(--mut);font-size:14px}
+.aph .x{margin-left:auto;flex:none;width:40px;height:40px;border-radius:50%;border:1px solid var(--line);background:var(--chip);color:var(--ink);font-size:20px;cursor:pointer}
+.apb{padding:16px 18px 20px}
+.pick{display:grid;gap:10px}
+.pick button{text-align:left;border:1px solid var(--line);background:var(--chip);color:var(--ink);border-radius:14px;padding:16px;cursor:pointer;display:grid;gap:2px}
+.pick button b{font:800 18px Archivo,sans-serif}
+.pick button span{color:var(--mut);font-size:14px}
+.pick button:hover{border-color:var(--brand)}
+.fg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.fg label{display:grid;gap:4px;font-size:14px;font-weight:600}
+.fg label.w{grid-column:1/-1}
+.fg label i{font-style:normal;color:var(--brand)}
+.fg input,.fg select{font:inherit;font-size:16px;min-height:44px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);padding:0 10px;font-weight:400}
+.note{font-size:13px;color:var(--mut);margin:14px 0 0}
+.fbtn{display:flex;gap:8px;margin-top:16px}
+.fbtn button{min-height:48px;border-radius:12px;font-weight:600;cursor:pointer;padding:0 16px}
+.fbtn .back{border:1px solid var(--line);background:var(--chip);color:var(--ink)}
+.fbtn .send{flex:1;border:0;background:var(--wa);color:#fff}
+.done{text-align:center;display:grid;gap:10px;justify-items:center}
+.done a{display:inline-flex;align-items:center;min-height:48px;padding:0 18px;border-radius:12px;background:var(--wa);color:#fff;text-decoration:none;font-weight:600}
+@media (max-width:520px){.fg{grid-template-columns:1fr}}
+</style>
+<dialog class="ap" id="ap" aria-labelledby="apt">
+  <div class="aph">
+    <div><h2 id="apt">Apply</h2><p id="aps"></p></div>
+    <button class="x" type="button" id="apx" aria-label="Tutup">×</button>
+  </div>
+  <div class="apb" id="apb"></div>
+</dialog>
 
 <style>
 footer{background:var(--ink);color:var(--bg);padding:28px 0}
@@ -195,7 +239,7 @@ const card=x=>{
    <div class="avail">Tarikh masuk: ${esc(x.av)}</div>
    <ul>${x.h.map(s=>`<li>${esc(s)}</li>`).join('')}</ul>
    ${x.tm?`<div class="terms">${esc(x.tm)}</div>`:''}
-   <a class="wa" href="${msg(x)}">WhatsApp tentang ${x.c}</a>
+   <div class="acts"><button class="apply" type="button" data-c="${x.c}">Apply ${x.c}</button><a class="wa" href="${msg(x)}">Tanya WhatsApp</a></div>
   </div></article>`;
 };
 const order=['Shah Alam','Klang','PJ','Puchong','Cyberjaya & Putrajaya','Bangi','Puncak Alam','Tropicana Aman','Kajang','Semenyih','Sepang','Kuala Lumpur'];
@@ -215,6 +259,89 @@ $('areas').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)
 $('list').addEventListener('click',e=>{const b=e.target.closest('.nav');if(!b)return;const s=b.parentElement.querySelector('.strip');s.scrollBy({left:(b.classList.contains('n')?1:-1)*s.clientWidth,behavior:'smooth'})});
 $('list').addEventListener('scroll',e=>{const s=e.target;if(!s.classList||!s.classList.contains('strip'))return;const i=Math.round(s.scrollLeft/s.clientWidth)+1;s.parentElement.querySelector('.cnt').textContent=`${i}/${s.children.length}`},true);
 $('list').addEventListener('keydown',e=>{const s=e.target.closest('.strip');if(!s||!/Arrow(Left|Right)/.test(e.key))return;e.preventDefault();s.scrollBy({left:(e.key==='ArrowRight'?1:-1)*s.clientWidth,behavior:'smooth'})});
+/* ---- Apply: tenant profile -> WhatsApp Fariz ---- */
+// [label, jenis, wajib, placeholder / pilihan, nilai awal]
+const FORMS={
+ ind:{nama:'Individu',head:'*Tenant Profile*',f:x=>[
+  ['Name','text',1],
+  ['Gender','select',1,'Male|Female'],
+  ['Race','text',0],
+  ['How many person stay','number',1],
+  ['Relationship person staying','text',0,'cth: suami isteri & 2 anak / kawan serumah'],
+  ['Age','number',1],
+  ['Local/Foreigner (Nationality)','text',1,'cth: Local (Malaysia) / Foreigner (Indonesia)'],
+  ['Work as','text',1],
+  ['Company / School Name','text',0],
+  ['Budget','text',1,'',rm(x.p)],
+  ['Area','text',0,'',x.a],
+  ['Tenancy how long','select',1,'1 tahun|2 tahun|Lebih 2 tahun|Kurang 1 tahun'],
+  ['When you plan to move in','date',1],
+  ['When you want to come for viewing','text',0,'cth: Sabtu 27/12, petang'],
+  ['Deposit ready?','select',1,'Yes|No|Partially']
+ ]},
+ com:{nama:'Company',head:'*Business Tenant Profile*',f:x=>[
+  ['Name','text',1],
+  ['Country','text',1,'cth: Malaysia'],
+  ['Type of business','text',1],
+  ['Name of Company','text',1],
+  ['Comp Reg No','text',1],
+  ['Move in date','date',1],
+  ['Tenure/duration','select',1,'1 tahun|2 tahun|Lebih 2 tahun|Kurang 1 tahun']
+ ]}
+};
+const ap=$('ap'),apb=$('apb');
+let cur=null;
+const dmy=v=>/^\d{4}-\d{2}-\d{2}$/.test(v)?v.split('-').reverse().join('/'):v;
+function openAp(x){
+ cur=x;
+ $('apt').textContent=`Apply ${x.c}`;
+ $('aps').textContent=`${x.t} · ${rm(x.p)}/bulan`;
+ apb.innerHTML=`<p style="margin:0 0 12px">Anda memohon sebagai:</p>
+  <div class="pick">
+   <button type="button" data-k="ind"><b>Individu / Keluarga</b><span>Sewa untuk diri sendiri, keluarga atau kawan serumah</span></button>
+   <button type="button" data-k="com"><b>Company</b><span>Sewa atas nama syarikat (staf / pejabat)</span></button>
+  </div>
+  <p class="note">Selepas isi tenant profile, tunggu 1–2 hari untuk jawapan daripada owner rumah.</p>`;
+ ap.showModal();
+}
+function formAp(k){
+ const F=FORMS[k],x=cur;
+ const inp=([lb,t,req,ph='',val=''],i)=>{
+  const id='f'+i,star=req?' <i>*</i>':'',r=req?' required':'';
+  const w=['Name','Local/Foreigner (Nationality)','Company / School Name','Name of Company','When you want to come for viewing','Relationship person staying'].includes(lb)?' class="w"':'';
+  const ctl=t==='select'
+   ?`<select id="${id}" name="${esc(lb)}"${r}><option value="">Pilih</option>${ph.split('|').map(o=>`<option>${esc(o)}</option>`).join('')}</select>`
+   :`<input id="${id}" name="${esc(lb)}" type="${t}"${t==='number'?' min="1" inputmode="numeric"':''} placeholder="${esc(ph)}" value="${esc(val)}"${r}>`;
+  return `<label${w} for="${id}"><span>${esc(lb)}${star}</span>${ctl}</label>`;
+ };
+ apb.innerHTML=`<form id="apf" novalidate>
+  <p style="margin:0 0 12px">Tenant profile <b>${F.nama}</b> untuk <b>${x.c}</b></p>
+  <div class="fg">${F.f(x).map(inp).join('')}</div>
+  <p class="note"><i style="color:var(--brand);font-style:normal">*</i> wajib diisi. Tekan hantar, WhatsApp akan dibuka dengan tenant profile anda. Tekan <b>Send</b> dalam WhatsApp.</p>
+  <div class="fbtn"><button type="button" class="back">Kembali</button><button type="submit" class="send">Hantar ke WhatsApp Fariz</button></div>
+ </form>`;
+ const f=$('apf');
+ f.querySelector('.back').onclick=()=>openAp(x);
+ f.onsubmit=e=>{
+  e.preventDefault();
+  const bad=[...f.elements].find(el=>el.required&&!el.value.trim());
+  if(bad){bad.focus();bad.reportValidity&&bad.setCustomValidity('Sila isi ruangan ini');bad.reportValidity();bad.setCustomValidity('');return}
+  const lines=[...f.elements].filter(el=>el.name).map(el=>`${el.name}: ${dmy(el.value.trim())||'-'}`);
+  const text=`Salam Fariz, saya nak apply *${x.c}* (${x.t}, ${rm(x.p)}/bulan).\n\n${F.head}\nKod listing: ${x.c}\n${lines.join('\n')}`;
+  const url=`https://wa.me/${WA}?text=${encodeURIComponent(text)}`;
+  window.open(url,'_blank','noopener');
+  apb.innerHTML=`<div class="done">
+   <h3 style="font-size:22px">Hampir siap!</h3>
+   <p style="margin:0">Tenant profile anda untuk <b>${x.c}</b> dibuka dalam WhatsApp. Pastikan anda tekan <b>Send</b>.</p>
+   <p style="margin:0" class="note">Fariz akan hantar kepada owner. Tunggu 1–2 hari untuk jawapan. Fariz akan hubungi anda jika owner setuju.</p>
+   <a href="${url}" target="_blank" rel="noopener">WhatsApp tak terbuka? Tekan sini</a>
+  </div>`;
+ };
+}
+$('list').addEventListener('click',e=>{const b=e.target.closest('.apply');if(b)openAp(L.find(x=>x.c===b.dataset.c))});
+apb.addEventListener('click',e=>{const b=e.target.closest('.pick button');if(b)formAp(b.dataset.k)});
+$('apx').onclick=()=>ap.close();
+ap.addEventListener('click',e=>{if(e.target===ap)ap.close()});
 addEventListener('claude:export',e=>e.detail.setRows('#list',rows));
 draw();
 }
