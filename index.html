@@ -41,8 +41,6 @@ button,select{font:inherit;font-size:16px}
       <li>Tekan <b>Apply</b> dan isi <b>tenant profile</b>.</li>
       <li>Tunggu <b>1–2 hari</b> untuk jawapan daripada owner rumah.</li>
     </ol>
-    <a class="cta" id="topwa" href="https://wa.me/601133363070">WhatsApp Fariz</a>
-    <small>011-3336 3070</small>
   </div>
 </header>
 
@@ -111,7 +109,7 @@ main{padding:22px 0 40px}
 .avail{font-size:14px;font-weight:600}
 .card ul{margin:0;padding-left:18px;font-size:15px;color:var(--ink)}
 .terms{font-size:13px;color:var(--mut)}
-.acts{margin-top:auto;display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.acts{margin-top:auto;display:grid;grid-template-columns:1fr;gap:8px}
 .wa,.apply{display:flex;align-items:center;justify-content:center;gap:8px;min-height:48px;border-radius:12px;color:#fff;text-decoration:none;font-weight:600;border:0;cursor:pointer;padding:0 10px;text-align:center}
 .wa{background:var(--wa)}
 .apply{background:var(--brand)}
@@ -121,7 +119,7 @@ main{padding:22px 0 40px}
   <div class="wrap">
     <p id="shown" class="terms" aria-live="polite"></p>
     <div class="grid" id="list"></div>
-    <p class="empty" id="empty" hidden>Tiada unit dalam tapisan ini. Cuba kawasan atau bajet lain, atau WhatsApp Fariz untuk unit yang belum disenaraikan.</p>
+    <p class="empty" id="empty" hidden>Tiada unit dalam tapisan ini. Cuba kawasan atau bajet lain, atau isi <a href="#inquiry">borang inquiry</a> di bawah untuk unit yang belum disenaraikan.</p>
   </div>
 </main>
 
@@ -166,12 +164,25 @@ footer h2{font-size:26px;margin-bottom:8px}
 footer p{margin:6px 0;max-width:65ch}
 footer .cta2{display:inline-flex;margin-top:12px;background:var(--brand);color:#fff;text-decoration:none;font-weight:600;padding:12px 18px;border-radius:999px;min-height:44px;align-items:center}
 footer small{display:block;margin-top:16px;opacity:.75;font-size:13px}
+.inqbox{background:var(--card);color:var(--ink);border-radius:16px;padding:18px;margin-top:16px;max-width:760px}
+.inqbox h3{font-size:18px;margin:4px 0 12px;color:var(--brand)}
+.inqbox h3+.fg{margin-bottom:18px}
+.inqbox .sent{margin:12px 0 0;font-size:14px}
+.inqbox .sent a{color:var(--wa);font-weight:600}
 </style>
-<footer>
+<footer id="inquiry">
   <div class="wrap">
     <h2>Tak jumpa yang sesuai?</h2>
-    <p>Beritahu kawasan, bajet dan tarikh masuk anda. Fariz akan carikan unit yang padan, termasuk unit yang belum disenaraikan di sini.</p>
-    <a class="cta2" href="https://wa.me/601133363070?text=Salam%20Fariz%2C%20saya%20sedang%20cari%20rumah%20sewa.%20Kawasan%3A%20%0ABajet%3A%20%0ATarikh%20masuk%3A%20">WhatsApp: 011-3336 3070</a>
+    <p>Isi borang inquiry ini. Fariz akan carikan unit yang padan, termasuk unit yang belum disenaraikan di sini.</p>
+    <form class="inqbox" id="inqf" novalidate>
+      <h3>Detail sewaan</h3>
+      <div class="fg" id="inq1"></div>
+      <h3>Tenant profile</h3>
+      <div class="fg" id="inq2"></div>
+      <p class="note"><i style="color:var(--brand);font-style:normal">*</i> wajib diisi. Tekan hantar, WhatsApp akan dibuka dengan maklumat anda. Tekan <b>Send</b> dalam WhatsApp.</p>
+      <div class="fbtn"><button type="submit" class="send">Hantar inquiry ke WhatsApp Fariz</button></div>
+      <p class="sent" id="inqsent" hidden></p>
+    </form>
     <small>Fariz | CoRent · Harga dan ketersediaan tertakluk kepada pengesahan semasa viewing.</small>
   </div>
 </footer>
@@ -239,7 +250,7 @@ const card=x=>{
    <div class="avail">Tarikh masuk: ${esc(x.av)}</div>
    <ul>${x.h.map(s=>`<li>${esc(s)}</li>`).join('')}</ul>
    ${x.tm?`<div class="terms">${esc(x.tm)}</div>`:''}
-   <div class="acts"><button class="apply" type="button" data-c="${x.c}">Apply ${x.c}</button><a class="wa" href="${msg(x)}">Tanya WhatsApp</a></div>
+   <div class="acts"><button class="apply" type="button" data-c="${x.c}">Apply ${x.c}</button></div>
   </div></article>`;
 };
 const order=['Shah Alam','Klang','PJ','Puchong','Cyberjaya & Putrajaya','Bangi','Puncak Alam','Tropicana Aman','Kajang','Semenyih','Sepang','Kuala Lumpur'];
@@ -304,19 +315,25 @@ function openAp(x){
   <p class="note">Selepas isi tenant profile, tunggu 1–2 hari untuk jawapan daripada owner rumah.</p>`;
  ap.showModal();
 }
+const WIDE=['Name','Local/Foreigner (Nationality)','Company / School Name','Name of Company','When you want to come for viewing','Relationship person staying','Nama'];
+const field=pre=>([lb,t,req,ph='',val=''],i)=>{
+ const id=pre+i,star=req?' <i>*</i>':'',r=req?' required':'';
+ const w=WIDE.includes(lb)?' class="w"':'';
+ const ctl=t==='select'
+  ?`<select id="${id}" name="${esc(lb)}"${r}><option value="">Pilih</option>${ph.split('|').map(o=>`<option>${esc(o)}</option>`).join('')}</select>`
+  :`<input id="${id}" name="${esc(lb)}" type="${t}"${t==='number'?' min="1" inputmode="numeric"':''} placeholder="${esc(ph)}" value="${esc(val)}"${r}>`;
+ return `<label${w} for="${id}"><span>${esc(lb)}${star}</span>${ctl}</label>`;
+};
+const firstBad=f=>{
+ const bad=[...f.elements].find(el=>el.required&&!el.value.trim());
+ if(bad){bad.focus();bad.setCustomValidity('Sila isi ruangan ini');bad.reportValidity();bad.setCustomValidity('')}
+ return bad;
+};
 function formAp(k){
  const F=FORMS[k],x=cur;
- const inp=([lb,t,req,ph='',val=''],i)=>{
-  const id='f'+i,star=req?' <i>*</i>':'',r=req?' required':'';
-  const w=['Name','Local/Foreigner (Nationality)','Company / School Name','Name of Company','When you want to come for viewing','Relationship person staying'].includes(lb)?' class="w"':'';
-  const ctl=t==='select'
-   ?`<select id="${id}" name="${esc(lb)}"${r}><option value="">Pilih</option>${ph.split('|').map(o=>`<option>${esc(o)}</option>`).join('')}</select>`
-   :`<input id="${id}" name="${esc(lb)}" type="${t}"${t==='number'?' min="1" inputmode="numeric"':''} placeholder="${esc(ph)}" value="${esc(val)}"${r}>`;
-  return `<label${w} for="${id}"><span>${esc(lb)}${star}</span>${ctl}</label>`;
- };
  apb.innerHTML=`<form id="apf" novalidate>
   <p style="margin:0 0 12px">Tenant profile <b>${F.nama}</b> untuk <b>${x.c}</b></p>
-  <div class="fg">${F.f(x).map(inp).join('')}</div>
+  <div class="fg">${F.f(x).map(field('f')).join('')}</div>
   <p class="note"><i style="color:var(--brand);font-style:normal">*</i> wajib diisi. Tekan hantar, WhatsApp akan dibuka dengan tenant profile anda. Tekan <b>Send</b> dalam WhatsApp.</p>
   <div class="fbtn"><button type="button" class="back">Kembali</button><button type="submit" class="send">Hantar ke WhatsApp Fariz</button></div>
  </form>`;
@@ -324,8 +341,7 @@ function formAp(k){
  f.querySelector('.back').onclick=()=>openAp(x);
  f.onsubmit=e=>{
   e.preventDefault();
-  const bad=[...f.elements].find(el=>el.required&&!el.value.trim());
-  if(bad){bad.focus();bad.reportValidity&&bad.setCustomValidity('Sila isi ruangan ini');bad.reportValidity();bad.setCustomValidity('');return}
+  if(firstBad(f))return;
   const lines=[...f.elements].filter(el=>el.name).map(el=>`${el.name}: ${dmy(el.value.trim())||'-'}`);
   const text=`Salam Fariz, saya nak apply *${x.c}* (${x.t}, ${rm(x.p)}/bulan).\n\n${F.head}\nKod listing: ${x.c}\n${lines.join('\n')}`;
   const url=`https://wa.me/${WA}?text=${encodeURIComponent(text)}`;
@@ -342,6 +358,37 @@ $('list').addEventListener('click',e=>{const b=e.target.closest('.apply');if(b)o
 apb.addEventListener('click',e=>{const b=e.target.closest('.pick button');if(b)formAp(b.dataset.k)});
 $('apx').onclick=()=>ap.close();
 ap.addEventListener('click',e=>{if(e.target===ap)ap.close()});
+
+/* ---- Inquiry (bahagian bawah) -> WhatsApp Fariz ---- */
+const INQ1=[
+ ['Bajet sewa','text',1,'cth: RM1,500'],
+ ['Lokasi sewa','text',1,'cth: Shah Alam / Bangi'],
+ ['Kemasukan','date',1],
+ ['Mempunyai kenderaan sendiri','select',1,'Ya|Tidak'],
+ ['Partial / Fully / Unfurnished','select',1,'Partial|Fully|Unfurnished|Tak kisah'],
+ ['Landed / Apartment','select',1,'Landed|Apartment|Tak kisah']
+];
+const INQ2=[
+ ['Nama','text',1],
+ ['Bangsa','text',0],
+ ['Status (bujang/berkahwin)','select',1,'Bujang|Berkahwin'],
+ ['Jawatan Pekerjaan','text',1],
+ ['Lokasi Pekerjaan','text',1,'cth: Klang']
+];
+$('inq1').innerHTML=INQ1.map(field('qa')).join('');
+$('inq2').innerHTML=INQ2.map(field('qb')).join('');
+$('inqf').onsubmit=e=>{
+ e.preventDefault();
+ const f=e.target;
+ if(firstBad(f))return;
+ const ln=id=>[...$(id).querySelectorAll('input,select')].map(el=>`▪️ ${el.name} : ${dmy(el.value.trim())||'-'}`).join('\n');
+ const text=`Salam Fariz, saya nak cari rumah sewa.\n\n*DETAIL SEWAAN*\n${ln('inq1')}\n\n*TENANT PROFILE*\n${ln('inq2')}`;
+ const url=`https://wa.me/${WA}?text=${encodeURIComponent(text)}`;
+ window.open(url,'_blank','noopener');
+ const s=$('inqsent');
+ s.innerHTML=`Inquiry anda dibuka dalam WhatsApp. Pastikan anda tekan <b>Send</b>. <a href="${url}" target="_blank" rel="noopener">WhatsApp tak terbuka? Tekan sini</a>`;
+ s.hidden=false;
+};
 addEventListener('claude:export',e=>e.detail.setRows('#list',rows));
 draw();
 }
