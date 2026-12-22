@@ -34,7 +34,7 @@ button,select{font:inherit;font-size:16px}
   <div class="wrap">
     <div class="brand">Fariz | CoRent</div>
     <h1>Rumah sewa sekitar Shah Alam &amp; Lembah Klang</h1>
-    <p><span id="count">19</span> unit sedia untuk disewa. Tapis ikut kawasan dan bajet, kemudian tekan WhatsApp untuk tanya atau buat temujanji viewing.</p>
+    <p><span id="count">20</span> unit sedia untuk disewa. Tapis ikut kawasan dan bajet, kemudian tekan WhatsApp untuk tanya atau buat temujanji viewing.</p>
     <a class="cta" id="topwa" href="https://wa.me/601133363070">WhatsApp Fariz</a>
     <small>011-3336 3070</small>
   </div>
@@ -154,9 +154,10 @@ const L=[
  {c:'R017',t:'Taman Cahaya Alam, Seksyen U12',a:'Shah Alam',g:'Shah Alam',type:'Superlink 2.5 tingkat',p:2800,b:4,ba:3,sq:2224,f:'Hampir fully furnished',av:'Hubungi untuk tarikh',n:4,h:['Tanah 22 x 75 kaki (1,650 sqft)','Plaster ceiling & lampu hiasan, dapur kering dengan bar','Dekat UiTM Shah Alam, UNISEL & Hospital Shah Alam','Dekat Central i-City, Eco Ardence & Seksyen 7'],tm:''},
  {c:'R018',t:'Pangsapuri Seroja, Setia Alam',a:'Setia Alam',g:'Shah Alam',type:'Apartment walk-up',p:1000,b:3,ba:2,sq:650,f:'Basic (kipas & lampu)',av:'Masuk segera',n:6,h:['Tingkat 3, 1 parking','Sesuai untuk hostel pekerja','Taman permainan, surau, badminton, security 24 jam','Dekat Setia City Mall, Lotus\'s Setia Alam & Klang Sentral','Akses NKVE, GCE & Federal'],tm:''},
  {c:'R019',t:'Regent Garden, Eco Grandeur',a:'Puncak Alam',g:'Puncak Alam',type:'Teres 2 tingkat',p:2000,b:4,ba:3,sq:1580,f:'Partially furnished',av:'Hubungi untuk tarikh',n:6,h:['Gated & guarded, clubhouse, gym, futsal & BBQ','Peti ais, meja makan, mesin basuh & dryer','Dekat Jaya Grocer, Lotus\'s & Hospital UiTM Puncak Alam','Akses GCE, NKVE & DASH'],tm:'Deposit 2+1, utiliti ½ bulan'},
- {c:'R020',t:'Aderyn Residence, Setia Alam Sari',a:'Bangi',g:'Bangi',type:'Teres 2 tingkat',p:2000,b:4,ba:3,sq:1685,f:'Partially furnished',av:'Mac 2027',n:6,h:['Unit baru, bersih & kosong','Kabinet dapur penuh, lantai laminate di bilik','Dekat UKM, USIM, KUIS & UNITEN','Akses PLUS, LEKAS & ELITE'],tm:''}
+ {c:'R020',t:'Aderyn Residence, Setia Alam Sari',a:'Bangi',g:'Bangi',type:'Teres 2 tingkat',p:2000,b:4,ba:3,sq:1685,f:'Partially furnished',av:'Mac 2027',n:6,h:['Unit baru, bersih & kosong','Kabinet dapur penuh, lantai laminate di bilik','Dekat UKM, USIM, KUIS & UNITEN','Akses PLUS, LEKAS & ELITE'],tm:''},
+ {c:'R021',t:'Hana Residences, Tropicana Aman',a:'Tropicana Aman',g:'Tropicana Aman',type:'Semi-D 2 tingkat',p:6200,b:5,ba:5,sq:4004,f:'Kosong (unit baru)',av:'Disember 2026',n:6,h:['4+1 bilik, 5 bilik air + powder room, 2 stor','Unit baru siap 2024, tanah 45 x 80 kaki','Maintenance fee termasuk dalam sewa','Gated & guarded, kolam, gym & clubhouse','Dekat Tenby International School & Sanctuary Mall'],tm:'Minimum 6 bulan · Deposit 2+1'}
 ];
-const AREAS=['Semua','Shah Alam','Klang','PJ','Puchong','Cyberjaya & Putrajaya','Bangi','Puncak Alam'];
+const AREAS=['Semua','Shah Alam','Klang','PJ','Puchong','Cyberjaya & Putrajaya','Bangi','Puncak Alam','Tropicana Aman'];
 const $=i=>document.getElementById(i);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const rm=n=>'RM'+n.toLocaleString('en-MY');
@@ -183,7 +184,7 @@ const card=x=>{
    <a class="wa" href="${msg(x)}">WhatsApp tentang ${x.c}</a>
   </div></article>`;
 };
-const order=['Shah Alam','Klang','PJ','Puchong','Cyberjaya & Putrajaya','Bangi','Puncak Alam'];
+const order=['Shah Alam','Klang','PJ','Puchong','Cyberjaya & Putrajaya','Bangi','Puncak Alam','Tropicana Aman'];
 let rows=[];
 function draw(){
  const [lo,hi]=($('price').value||'0-999999').split('-').map(Number);
