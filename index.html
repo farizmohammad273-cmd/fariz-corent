@@ -34,7 +34,7 @@ button,select{font:inherit;font-size:16px}
   <div class="wrap">
     <div class="brand">Fariz | CoRent</div>
     <h1>Rumah sewa sekitar Shah Alam &amp; Lembah Klang</h1>
-    <p><span id="count">23</span> unit sedia untuk disewa. Tapis ikut kawasan dan bajet, kemudian tekan WhatsApp untuk tanya atau buat temujanji viewing.</p>
+    <p><span id="count">25</span> unit sedia untuk disewa. Tapis ikut kawasan dan bajet, kemudian tekan WhatsApp untuk tanya atau buat temujanji viewing.</p>
     <a class="cta" id="topwa" href="https://wa.me/601133363070">WhatsApp Fariz</a>
     <small>011-3336 3070</small>
   </div>
@@ -158,9 +158,11 @@ const L=[
  {c:'R021',t:'Hana Residences, Tropicana Aman',a:'Tropicana Aman',g:'Tropicana Aman',type:'Semi-D 2 tingkat',p:6200,b:5,ba:5,sq:4004,f:'Kosong (unit baru)',av:'Disember 2026',n:6,h:['4+1 bilik, 5 bilik air + powder room, 2 stor','Unit baru siap 2024, tanah 45 x 80 kaki','Maintenance fee termasuk dalam sewa','Gated & guarded, kolam, gym & clubhouse','Dekat Tenby International School & Sanctuary Mall'],tm:'Minimum 6 bulan · Deposit 2+1'},
  {c:'R022',t:"D'Sini Residences, Setia Alam",a:'Setia Alam',g:'Shah Alam',type:'Service residence',p:2700,b:3,ba:2,sq:990,f:'Fully furnished',av:'Masuk segera',n:6,h:['Tingkat tinggi, view kolam & bandar','2 parking berbumbung','Sofa, set makan, peti ais, mesin basuh, katil & almari','Kolam, gym & surau','Dekat Setia City Mall, Lotus\'s & Jaya Grocer'],tm:''},
  {c:'R023',t:'Residensi Medan, Taman Medan',a:'Petaling Jaya',g:'PJ',type:'Apartment',p:2000,nego:1,b:3,ba:2,sq:850,f:'Partially furnished',av:'Februari 2027',n:5,h:['Tingkat tinggi, view KL dari balkoni','2 parking sebelah-menyebelah','Sofa L, meja makan, kitchen island, aircond ruang tamu & bilik utama','Dekat KTM Kampung Dato Harun, BRT Sunway & Sunway Pyramid','Akses KESAS, NPE & LDP'],tm:'Warganegara Malaysia sahaja · Deposit 2+1, utiliti ½ bulan'},
- {c:'R024',t:'Savanna Executive Suites, Southville City',a:'Bangi',g:'Bangi',type:'Service residence',p:1800,b:3,ba:2,sq:965,f:'Fully furnished',av:'Masuk segera',n:5,h:['Tingkat tinggi, 2 parking peribadi','Sofa, TV, meja makan, katil & almari setiap bilik','Peti ais, mesin basuh, microwave & dapur induksi','Kolam, gym, BBQ & kedai di bawah','Akses terus PLUS, dekat UKM & KTM Bangi'],tm:'Deposit 2+1, utiliti ½ bulan'}
+ {c:'R024',t:'Savanna Executive Suites, Southville City',a:'Bangi',g:'Bangi',type:'Service residence',p:1800,b:3,ba:2,sq:965,f:'Fully furnished',av:'Masuk segera',n:5,h:['Tingkat tinggi, 2 parking peribadi','Sofa, TV, meja makan, katil & almari setiap bilik','Peti ais, mesin basuh, microwave & dapur induksi','Kolam, gym, BBQ & kedai di bawah','Akses terus PLUS, dekat UKM & KTM Bangi'],tm:'Deposit 2+1, utiliti ½ bulan'},
+ {c:'R025',t:'Sri Cempaka Apartment, Taman Sepakat Indah 2',a:'Kajang',g:'Kajang',type:'Apartment',p:1500,b:3,ba:2,sq:987,f:'Fully furnished',av:'Masuk segera',n:6,h:['2 parking termasuk dalam sewa','4 aircond, sofa, TV, meja makan, katil, peti ais & mesin basuh','Grill penuh, kad akses & lif','Dekat MRT Stadium Kajang, KTM Kajang & UKM','Akses Lebuhraya SILK'],tm:'Deposit 2+1, utiliti ½ bulan'},
+ {c:'R026',t:'Puteri Palma Condominium, IOI Resort City',a:'Putrajaya',g:'Cyberjaya & Putrajaya',type:'Kondominium (low-density)',p:3500,b:3,ba:3,sq:1518,f:'Partially furnished',av:'Hubungi untuk tarikh',n:5,h:['Setiap bilik ada bilik air sendiri','Ruang tamu luas, lantai kayu, view taman','Kolam, gym, sauna & clubhouse','Dalam IOI Resort City: IOI City Mall & Palm Garden Golf'],tm:'Deposit 2+1, utiliti ½ bulan'}
 ];
-const AREAS=['Semua','Shah Alam','Klang','PJ','Puchong','Cyberjaya & Putrajaya','Bangi','Puncak Alam','Tropicana Aman'];
+const AREAS=['Semua','Shah Alam','Klang','PJ','Puchong','Cyberjaya & Putrajaya','Bangi','Puncak Alam','Tropicana Aman','Kajang'];
 const $=i=>document.getElementById(i);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const rm=n=>'RM'+n.toLocaleString('en-MY');
@@ -187,7 +189,7 @@ const card=x=>{
    <a class="wa" href="${msg(x)}">WhatsApp tentang ${x.c}</a>
   </div></article>`;
 };
-const order=['Shah Alam','Klang','PJ','Puchong','Cyberjaya & Putrajaya','Bangi','Puncak Alam','Tropicana Aman'];
+const order=['Shah Alam','Klang','PJ','Puchong','Cyberjaya & Putrajaya','Bangi','Puncak Alam','Tropicana Aman','Kajang'];
 let rows=[];
 function draw(){
  const [lo,hi]=($('price').value||'0-999999').split('-').map(Number);
