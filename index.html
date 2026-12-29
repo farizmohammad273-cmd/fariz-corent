@@ -716,15 +716,7 @@ $('inqf').onsubmit=e=>{
  s.innerHTML=`Inquiry anda dibuka dalam WhatsApp. Pastikan anda tekan <b>Send</b>. <a href="${url}" target="_blank" rel="noopener">WhatsApp tak terbuka? Tekan sini</a>`;
  s.hidden=false;
 };
-/* ---- Share: ayat ikut gaya Threads Fariz, pendek dan fakta listing sahaja ---- */
-Kit.pasangShare({catat:(a,k)=>catat(a,k),asal:'https://fariz-corent.pages.dev',cari:c=>L.find(x=>x.c===c),gambar:x=>Array.from({length:x.n},(_,i)=>`img/${x.c}-${i+1}.jpg`),
- ayat:x=>{
-  const j=x.type.toLowerCase(),b=[x.b&&`${x.b} bilik`,x.ba&&`${x.ba} bilik air`].filter(Boolean).join(', '),f=x.f?x.f.charAt(0).toLowerCase()+x.f.slice(1):'',m=/hubungi/i.test(x.av)?'':/^[A-Z]\w+ \d{4}$/.test(x.av)?`Boleh masuk ${x.av}`:`Tarikh masuk: ${x.av}`;
-  const s=(...a)=>a.filter(Boolean).join('\n');
-  return [s(`${x.type} untuk disewa kat ${x.a}, ${rm(x.p)} sebulan`,[b,f].filter(Boolean).join(', '),m,`Kod ${x.c}`),
-   s(`Ada yang tengah cari rumah sewa kat ${x.a}?`,`Yang ni ${j}${x.b?` ${x.b} bilik`:''}, ${rm(x.p)}`,f&&`Perabot: ${f}`,m,`Kod ${x.c}`),
-   s(`${rm(x.p)} sebulan, ${x.a}`,x.h[0],[j,b].filter(Boolean).join(', '),`Kod ${x.c}`)];
- }});
+Kit.pasangShare({catat:(a,k)=>catat(a,k),asal:'https://fariz-corent.pages.dev'});
 addEventListener('claude:export',e=>e.detail.setRows('#list',rows));
 draw();
 const catat=Kit.kira('corent');

@@ -10,14 +10,7 @@ const css=`
 .cari button{position:absolute;right:4px;top:16px;width:40px;height:40px;border:0;border-radius:50%;background:none;color:var(--mut);font-size:22px;line-height:1;cursor:pointer}
 .kongsi{display:flex;align-items:center;justify-content:center;gap:8px;min-height:44px;border:1px solid var(--line);border-radius:12px;background:none;color:var(--ink);font-weight:600;cursor:pointer}
 .kongsi:hover{border-color:var(--brand)}
-.kongsi svg{width:17px;height:17px}
-.ks textarea{display:block;width:100%;min-height:172px;font:inherit;font-size:16px;line-height:1.5;border:1px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink);padding:12px;resize:vertical}
-.ks .lagi{border:0;background:none;color:var(--brand);font-weight:600;padding:0;min-height:44px;cursor:pointer}
-.ks .ba{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-.ks .ba>*{display:flex;align-items:center;justify-content:center;min-height:48px;padding:0 10px;border:1px solid var(--line);border-radius:12px;background:var(--chip);color:var(--ink);font-weight:600;text-align:center;text-decoration:none;cursor:pointer}
-.ks .ba .u{grid-column:1/-1;background:var(--brand);border-color:var(--brand);color:#fff}
-.ks .ba [hidden]{display:none}
-.ks .st{min-height:22px;margin:12px 0 0;font-size:14px;color:var(--mut)}`;
+.kongsi svg{width:17px;height:17px}`;
 document.head.appendChild(Object.assign(document.createElement('style'),{textContent:css}));
 
 /* ---------- Carian ---------- */
@@ -103,50 +96,24 @@ const statusCorent=()=>fetch(API,{method:'POST',body:'{"a":"corentStatus"}'}).th
 
 /* ---------- Share ---------- */
 const IS='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3m0 0L7.5 7.5M12 3l4.5 4.5M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/></svg>';
-const butang=c=>`<button class="kongsi" type="button" data-kongsi="${c}">${IS} Share ${c}</button>`;
-const jpeg=src=>new Promise((ok,no)=>{const m=new Image();m.onload=()=>{const c=document.createElement('canvas');c.width=m.naturalWidth;c.height=m.naturalHeight;c.getContext('2d').drawImage(m,0,0);c.toBlob(b=>b?ok(b):no(),'image/jpeg',.9)};m.onerror=no;m.src=src});
-/* o: asal = alamat live, cari(kod) = listing, ayat(x) = pilihan ayat, gambar(x) = senarai fail */
+const butang=c=>`<button class="kongsi" type="button" data-kongsi="${c}">${IS}<span aria-live="polite">Share ${c}</span></button>`;
+/* Share = link sahaja. Phone: menu share biasa. Komputer: link terus disalin. o: asal = alamat live */
 function pasangShare(o){
- const d=document.createElement('dialog');
- d.className='ap ks';d.setAttribute('aria-labelledby','kst');
- d.innerHTML=`<div class="aph"><div><h2 id="kst"></h2><p></p></div><button class="x" type="button" aria-label="Tutup">×</button></div>
- <div class="apb"><textarea aria-label="Ayat untuk share"></textarea><button class="lagi" type="button">Tukar ayat</button>
- <div class="ba"><a class="u" data-t target="_blank" rel="noopener">Post ke Threads</a><button type="button" data-g hidden>Share dengan gambar</button><a data-w target="_blank" rel="noopener">WhatsApp</a><button type="button" data-a>Salin ayat + link</button><button type="button" data-l>Salin link</button></div>
- <p class="st" aria-live="polite"></p></div>`;
- document.body.appendChild(d);
- const $=s=>d.querySelector(s),ta=$('textarea'),st=$('.st');
  const asal=/^(localhost|127\.0\.0\.1)?$/.test(location.hostname)?o.asal:location.origin;
- let kod='',link='',ay=[],n=0,fail=[],giliran=0;
- const penuh=()=>`${ta.value.trim()}\n\n${link}?s=share`;
- const kemas=()=>{$('[data-t]').href=`https://www.threads.net/intent/post?text=${encodeURIComponent(ta.value.trim())}&url=${encodeURIComponent(link+'?s=threads')}`;$('[data-w]').href=`https://wa.me/?text=${encodeURIComponent(`${ta.value.trim()}\n\n${link}?s=whatsapp`)}`};
- const salin=async(s,m)=>{
-  try{await navigator.clipboard.writeText(s)}
-  catch{const e=Object.assign(document.createElement('textarea'),{value:s});d.appendChild(e);e.select();const ok=document.execCommand('copy');e.remove();if(!ok){st.textContent='Tak dapat salin. Tekan lama pada ayat untuk salin sendiri.';return}}
-  st.textContent=m;
+ const salin=async(b,link)=>{
+  let ok=true;
+  try{await navigator.clipboard.writeText(link)}
+  catch{const e=Object.assign(document.createElement('textarea'),{value:link});document.body.appendChild(e);e.select();ok=document.execCommand('copy');e.remove()}
+  if(!ok){prompt('Salin link ini:',link);return}
+  clearTimeout(b.tm);b.querySelector('span').textContent='Link disalin';b.tm=setTimeout(()=>{b.querySelector('span').textContent='Share '+b.dataset.kongsi},2500);
  };
- async function buka(x){
-  const g=++giliran;
-  link=`${asal}/p/${x.c}`;ay=o.ayat(x);n=0;fail=[];ta.value=ay[0];st.textContent='';
-  $('h2').textContent=`Share ${x.c}`;$('.aph p').textContent=x.t;$('.lagi').hidden=ay.length<2;$('[data-g]').hidden=true;
-  kod=x.c;kemas();d.showModal();d.scrollTop=0;
-  if(!navigator.canShare)return;
-  // Gambar disediakan awal supaya menu share terus keluar bila ditekan
-  const r=(await Promise.allSettled(o.gambar(x).slice(0,4).map(jpeg))).filter(q=>q.value).map((q,i)=>new File([q.value],`${x.c}-${i+1}.jpg`,{type:'image/jpeg'}));
-  if(g!==giliran||!r.length||!navigator.canShare({files:r}))return;
-  fail=r;$('[data-g]').hidden=false;
- }
- ta.addEventListener('input',kemas);
- $('.lagi').onclick=()=>{ta.value=ay[n=(n+1)%ay.length];kemas()};
- $('[data-a]').onclick=()=>salin(penuh(),'Ayat dan link dah disalin.');
- $('[data-l]').onclick=()=>salin(link+'?s=share','Link dah disalin.');
- $('[data-g]').onclick=()=>{
-  salin(penuh(),'Ayat dah disalin. Kalau ayat tak keluar dalam app, paste sahaja.');
-  navigator.share({files:fail,text:penuh()}).catch(()=>{});
- };
- $('.ba').addEventListener('click',()=>o.catat&&o.catat('share',kod));
- $('.x').onclick=()=>d.close();
- d.addEventListener('click',e=>{if(e.target===d)d.close()});
- document.addEventListener('click',e=>{const b=e.target.closest('[data-kongsi]');if(b)buka(o.cari(b.dataset.kongsi))});
+ document.addEventListener('click',e=>{
+  const b=e.target.closest('[data-kongsi]');if(!b)return;
+  const link=`${asal}/p/${b.dataset.kongsi}`;
+  if(o.catat)o.catat('share',b.dataset.kongsi);
+  if(navigator.share&&matchMedia('(pointer:coarse)').matches)navigator.share({url:link}).catch(x=>{if(x.name!=='AbortError')salin(b,link)});
+  else salin(b,link);
+ });
 }
 window.Kit={pasangCari,pasangShare,butang,carian,kira,sumber,statusCorent};
 })();
