@@ -114,6 +114,10 @@ main{padding:22px 0 40px}
 .wa{background:var(--wa)}
 .apply{background:var(--brand)}
 .empty{padding:40px 0;text-align:center;color:var(--mut)}
+.card.tutup .strip img{filter:grayscale(1) brightness(.45)}
+.card.tutup .body>*{opacity:.55}
+.cop{position:absolute;inset:0;display:grid;place-items:center;pointer-events:none}
+.cop b{font:800 26px/1 Archivo,sans-serif;letter-spacing:.06em;color:#fff;border:3px solid #fff;border-radius:10px;padding:12px 18px;transform:rotate(-8deg);background:rgba(0,0,0,.45)}
 </style>
 <main>
   <div class="wrap">
@@ -184,7 +188,7 @@ footer small{display:block;margin-top:16px;opacity:.75;font-size:13px}
       <div class="fbtn"><button type="submit" class="send">Hantar inquiry ke WhatsApp Fariz</button></div>
       <p class="sent" id="inqsent" hidden></p>
     </form>
-    <small>Fariz | CoRent · Harga dan ketersediaan tertakluk kepada pengesahan semasa viewing.</small>
+    <small>Fariz | CoRent · Harga dan ketersediaan tertakluk kepada pengesahan semasa viewing. Laman ini mengira jumlah pelawat tanpa menyimpan nama.</small>
   </div>
 </footer>
 
@@ -244,13 +248,13 @@ const L=[
 {c:'R055',t:'Kristal View Condominium, Seksyen 7',a:'Shah Alam',g:'Shah Alam',type:'Kondominium',p:2300,b:4,ba:2,sq:1100,f:'Partially furnished',av:'Hubungi untuk tarikh',n:4,h:['4 bilik, 2 parking, sesuai pelajar','2 aircond, water heater, peti ais & mesin basuh','4 min ke LRT Seksyen 7, 5 min ke UNISEL','7 min ke Central i-City, masjid jalan kaki'],tm:'Deposit 2+1, utiliti 1 bulan · Maintenance termasuk'},
 {c:'R056',t:'Vista Alam, Seksyen 14',a:'Shah Alam',g:'Shah Alam',type:'Service residence',p:2000,b:3,ba:2,sq:1127,f:'Partially furnished',av:'Hubungi untuk tarikh',n:4,h:['Unit 1,127 sqft, 2 parking, plaster ceiling','Aircond, mesin basuh & kabinet dapur','Kolam, gym & kawalan 24 jam','4 min jalan kaki ke Kompleks PKNS & Hospital Avisena'],tm:'Deposit 2+1, utiliti ½ bulan'},
 {c:'R057',t:'Residensi Dian II',a:'Shah Alam',g:'Shah Alam',type:'Service residence',p:2500,b:3,ba:2,sq:980,f:'Fully furnished',av:'Hubungi untuk tarikh',n:6,h:['Sewa termasuk bil air & WiFi','Unit baru siap, aras tinggi, smart lock','Katil king & 2 super single, TV, peti ais, mesin basuh','Kolam, jacuzzi, gym, badminton & bilik bacaan','9 min ke MSU, 10 min ke Federal Highway'],tm:'Deposit 2+1, utiliti ½ bulan'},
-{c:'R058',t:'Pangsapuri Tun Teja 1, Alam Impian',a:'Shah Alam',g:'Shah Alam',type:'Apartment',p:1199,b:3,ba:2,sq:950,f:'Partially furnished',av:'Masuk segera',n:6,h:['Kabinet dapur, almari 3 bilik & kabinet TV baru','Pilihan naik taraf ke fully furnished (caj tambahan)','Lif, kawalan 24 jam, taman tasik 31 ekar','3 min ke Hospital Alam Impian, akses LKSA & KESAS'],tm:'Deposit 2+1, utiliti ½ bulan'},
+{c:'R058',st:'RENTED',t:'Pangsapuri Tun Teja 1, Alam Impian',a:'Shah Alam',g:'Shah Alam',type:'Apartment',p:1199,b:3,ba:2,sq:950,f:'Partially furnished',av:'Masuk segera',n:6,h:['Kabinet dapur, almari 3 bilik & kabinet TV baru','Pilihan naik taraf ke fully furnished (caj tambahan)','Lif, kawalan 24 jam, taman tasik 31 ekar','3 min ke Hospital Alam Impian, akses LKSA & KESAS'],tm:'Deposit 2+1, utiliti ½ bulan'},
 {c:'R059',t:'Suria Jelutong, Bukit Jelutong',a:'Shah Alam',g:'Shah Alam',type:'Service residence',p:2700,nego:1,b:3,ba:2,sq:1300,f:'Fully furnished',av:'Masuk segera',n:6,h:['End unit, 4 parking','Sofa & katil king baru, TV bilik utama','Mesin basuh, dryer & bilik dobi berasingan','Kolam, gym & kawalan 24 jam','Dekat Radia, Jaya Grocer & tol Bukit Jelutong'],tm:'Deposit 2+1, utiliti 1 bulan'},
 {c:'R060',t:'Robin @ Bandar Rimbayu',a:'Bandar Rimbayu',g:'Bandar Rimbayu',type:'Teres 2 tingkat',p:2000,b:3,ba:3,sq:1775,f:'Kosong',av:'Disember 2026 ke atas',n:5,h:['Rumah 1,775 sqft, ruang tamu luas','Kawalan 24 jam, clubhouse, BBQ & jogging track','3 min ke The Club @ IJM Rimbayu','4 min ke Sanctuary Mall, 9 min ke Lotus\'s Rimbayu'],tm:'Deposit 1+1, utiliti ½ bulan'},
 {c:'R061',t:'Studio Fourteen, Seksyen 14',a:'Shah Alam',g:'Shah Alam',type:'Studio',p:1350,b:1,ba:1,sq:450,f:'Fully furnished',av:'Hubungi untuk tarikh',n:6,h:['Studio aras tinggi, 1 parking','Aircond, katil, almari, TV, peti ais & dapur','Kolam, gym & kawalan 24 jam','5 min jalan kaki ke LRT Dato Menteri & Hospital Avisena','4 min jalan kaki ke SACC Mall'],tm:'Deposit 2+1, utiliti ½ bulan · Maintenance termasuk'},
 {c:'R062',t:'BeCentral @ i-City (dengan internet)',a:'Shah Alam',g:'Shah Alam',type:'Service residence',p:2750,b:2,ba:1,sq:632,f:'Fully furnished',av:'Masuk segera',n:5,h:['Internet 300mbps termasuk dalam sewa','Katil king & queen, sofa, TV, set makan','Mesin basuh & dryer, peti ais, oven, pinggan mangkuk','Kolam, kawalan 24 jam, 1 parking','850m ke LRT Seksyen 7, dekat UiTM & UNISEL'],tm:'Deposit 2+1, deposit air RM500 · Keutamaan warganegara Malaysia · Maintenance termasuk'},
 {c:'R063',t:'BeCentral @ i-City',a:'Shah Alam',g:'Shah Alam',type:'Service residence',p:2650,b:2,ba:1,sq:632,f:'Fully furnished',av:'Masuk segera',n:6,h:['Katil king & queen, sofa, TV, set makan','Mesin basuh & dryer, peti ais, oven, pinggan mangkuk','Kolam, kawalan 24 jam, 1 parking','850m ke LRT Seksyen 7, dekat UiTM & UNISEL'],tm:'Deposit 2+1, deposit air RM500 · Keutamaan warganegara Malaysia · Maintenance termasuk'},
-{c:'R064',t:'The Vue @ Monterez, U9',a:'Shah Alam',g:'Shah Alam',type:'Kondominium',p:2800,nego:1,b:4,ba:3,sq:1280,f:'Partially furnished',av:'Masuk segera',n:6,h:['Unit baru, corner lot, 4 bilik, 2 parking','Kabinet dapur, hood & hob, peti ais, almari built-in','Aircond, water heater, lampu & kipas','Kolam, gym, dalam kawasan Monterez Golf Club','Akses DASH & GCE'],tm:'Minimum 1 tahun · Deposit 2+1, utiliti ½ bulan · Maintenance tanggungan penyewa'},
+{c:'R064',t:'The Vue @ Monterez, U9',a:'Shah Alam',g:'Shah Alam',type:'Kondominium',p:2700,nego:1,b:4,ba:3,sq:1280,f:'Partially furnished',av:'Masuk segera',n:6,h:['Unit baru, corner lot, 4 bilik, 2 parking','Kabinet dapur, hood & hob, peti ais, almari built-in','Aircond, water heater, lampu & kipas','Kolam, gym, dalam kawasan Monterez Golf Club','Akses DASH & GCE'],tm:'Minimum 1 tahun · Deposit 2+1, utiliti ½ bulan · Maintenance tanggungan penyewa'},
 {c:'R065',t:'Pangsapuri Serai Wangi, U12 Desa Alam',a:'Shah Alam',g:'Shah Alam',type:'Apartment',p:2100,b:3,ba:2,sq:850,f:'Fully furnished',av:'Hubungi untuk tarikh',n:6,h:['4 aircond, 2 water heater, 2 parking','Peti ais, dapur, TV, katil queen & 2 katil dua tingkat','Lif, gated & guarded, low density','4 km ke UiTM Shah Alam, 5 km ke Hospital Shah Alam'],tm:'Minimum 1 tahun · Deposit 2+1, utiliti 1 bulan · Maintenance RM250/bulan tanggungan penyewa · Maksimum 6 orang · Tiada haiwan, tidak merokok'},
 {c:'R066',t:'Puchong Permata 1 Apartment',a:'Puchong',g:'Puchong',type:'Apartment',p:1600,b:3,ba:2,sq:854,f:'Fully furnished',av:'Masuk segera',n:5,h:['Sofa, TV, meja makan, 3 katil, peti ais & mesin basuh','Aircond & water heater bilik utama, baru dicat','Kolam, taman permainan, tenis/badminton & dobi','1.4 km ke LRT Puchong Perdana','Maintenance ditanggung owner'],tm:'Deposit 2+1, utiliti 1 bulan · Parking sewa berasingan dari management · Expatriate RM1,900/bulan + deposit tambahan 1 bulan'},
 {c:'R068',t:'Residensi Zamrud, Kajang 2',a:'Kajang',g:'Kajang',type:'Apartment',p:1300,b:3,ba:2,sq:1004,f:'Partially furnished',av:'Masuk Januari 2027',n:5,h:['Ada porch tambahan 200 kaki persegi','2 parking termasuk dalam sewa','Kabinet dapur, boleh memasak','Satu aras dengan kolam renang','Gym, taman permainan & kawalan keselamatan'],tm:'Deposit 2+1, utiliti ½ bulan'},
@@ -522,7 +526,13 @@ const L=[
 {c:'R335',t:'Kiambang Apartment, Taman Putra Perdana',a:'Puchong',g:'Puchong',type:'Apartment walk-up',p:1400,b:3,ba:2,sq:970,f:'Fully furnished',av:'Masuk Februari 2027',n:5,h:['3 katil queen, almari & aircond','Sofa, meja kopi & kabinet TV','Peti ais, mesin basuh & dapur memasak','Parking terbuka','Dekat SK & SMK Putra Perdana'],tm:'Hubungi untuk deposit'},
 {c:'R336',t:'Residensi Brickfields',a:'Brickfields',g:'Kuala Lumpur',type:'Kondominium',p:2000,b:3,ba:2,sq:923,f:'Unit kosong (basic)',av:'Masuk Disember 2026',n:3,h:['Unit corner kosong, view bandar','Water heater, 1 parking','Gym & bola keranjang','Dekat SMK La Salle Brickfields'],tm:'Warganegara Malaysia sahaja · Hubungi untuk deposit'},
 {c:'R337',t:'Neo Damansara, Damansara Perdana (studio)',a:'Petaling Jaya',g:'PJ',type:'Service residence',p:1500,b:1,ba:1,sq:421,f:'Fully furnished',av:'Masuk Disember 2026',n:4,h:['Studio, katil loft & meja kerja','Sofa, TV & almari built-in','Peti ais, mesin basuh, microwave & penapis air','WiFi & lampu pintar, 1 parking','Kolam, gym & sauna, dekat The Curve'],tm:'Terbuka untuk rakyat tempatan & warga asing · Hubungi untuk deposit'},
- {c:'R338',t:'Taman Bukit Subang, U16 (dapur extended)',a:'Shah Alam',g:'Shah Alam',type:'Teres 2 tingkat',p:2200,b:4,ba:3,sq:1600,f:'',av:'Hubungi untuk tarikh',n:6,h:['Dapur extended dengan kabinet','Gated & guarded, menghadap selatan','Dijaga elok oleh owner','Dekat sekolah'],tm:'Haiwan peliharaan tidak dibenarkan · Hubungi untuk deposit'}
+ {c:'R338',t:'Taman Bukit Subang, U16 (dapur extended)',a:'Shah Alam',g:'Shah Alam',type:'Teres 2 tingkat',p:2200,b:4,ba:3,sq:1600,f:'',av:'Hubungi untuk tarikh',n:6,h:['Dapur extended dengan kabinet','Gated & guarded, menghadap selatan','Dijaga elok oleh owner','Dekat sekolah'],tm:'Haiwan peliharaan tidak dibenarkan · Hubungi untuk deposit'},
+{c:'R004',st:'RENTED',t:'Suri Puteri Apartment, Seksyen 20',a:'Shah Alam',g:'Shah Alam',type:'Apartment',p:1700,nego:1,b:3,ba:2,sq:1300,f:'Partially furnished',av:'Hubungi untuk tarikh',n:4,h:['End lot, banyak cahaya semula jadi','Tingkat 7 (ada lif), balkoni menghadap kolam','2 parking sebelah-menyebelah','Dapur kering dengan kitchen island'],tm:''},
+{c:'R005',st:'RENTED',t:'Bukit Subang',a:'Shah Alam',g:'Shah Alam',type:'Teres 2 tingkat (end lot)',p:2600,b:0,ba:0,sq:1800,f:'Partially furnished',av:'Hubungi untuk tarikh',n:4,h:['End lot menghadap kawasan hijau, tiada rumah depan','Fully extended, 6 aircond, 2 water heater','Sofa, set makan, peti ais, mesin basuh','5–8 min ke Elmina Lakeside Mall'],tm:''},
+{c:'R006',st:'RENTED',t:'Dian Residency, Seksyen 13',a:'Shah Alam',g:'Shah Alam',type:'Kondominium',p:2350,b:3,ba:2,sq:810,f:'Partially furnished',av:'1 Januari 2027',n:4,h:['Sewa termasuk maintenance fee','Kawasan bebas banjir, 2 parking','Infinity pool, gym, BBQ, bilik parcel','Dekat AEON Shah Alam, Stadium & LRT3'],tm:'Minimum 1 tahun · Deposit 2+1 · Tiada haiwan, tidak merokok'},
+{c:'R016',st:'RENTED',t:'The Strata Townhouse, Bandar Puteri Bangi',a:'Bangi',g:'Bangi',type:'Townhouse (unit atas)',p:1600,b:3,ba:3,sq:1539,f:'Partially furnished',av:'Hubungi untuk tarikh',n:6,h:['Harga baru turun dari RM1,850','RM1,500 sebulan jika sewa 2 tahun','Townhouse 2 tingkat, tanah 1,742 sqft','Aircond, peti ais, sofa & set makan'],tm:'Deposit 2+1, utiliti ½ bulan'},
+{c:'R067',st:'RENTED',t:'Taman Merab Persona, Sungai Merab Luar',a:'Bangi',g:'Bangi',type:'Teres 2 tingkat',p:1800,b:4,ba:3,sq:1600,f:'Unit kosong (basic)',av:'Hubungi untuk tarikh',n:5,h:['Tanah 22 x 70 kaki, built-up 1,600 sqft','Kabinet dapur sedia ada, kipas & lampu','Dekat Putrajaya, Bandar Baru Bangi & Kajang','Dekat IOI City Mall, Alamanda & Hospital Putrajaya'],tm:'Untuk keluarga, warganegara Malaysia · Hubungi untuk deposit'},
+{c:'R073',st:'RENTED',t:'Sri Dahlia Apartment, Taman Sepakat Indah',a:'Kajang',g:'Kajang',type:'Apartment',p:1200,nego:1,b:3,ba:2,sq:1000,f:'Fully furnished',av:'Hubungi untuk tarikh',n:5,h:['Sofa, meja makan, katil & almari','Kabinet dapur & dapur memasak','1 parking termasuk dalam sewa','3 minit ke hentian bas, dekat stesen MRT Kajang'],tm:'Deposit 2+1, utiliti ½ bulan'}
 ];
 const AREAS=['Semua','Shah Alam','Klang','PJ','Puchong','Cyberjaya & Putrajaya','Bangi','Puncak Alam','Tropicana Aman','Kajang','Semenyih','Sepang','Kuala Lumpur','Ampang','Selayang & Gombak','Seri Kembangan & Cheras Selatan','Bandar Saujana Putra','Bandar Rimbayu','Subang Jaya & Sunway','Telok Panglima Garang'];
 const $=i=>document.getElementById(i);
@@ -530,24 +540,27 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'
 const rm=n=>'RM'+n.toLocaleString('en-MY');
 const msg=x=>`https://wa.me/${WA}?text=${encodeURIComponent(`Salam Fariz, saya berminat dengan ${x.c} (${x.t}, ${rm(x.p)}). Boleh saya tahu lebih lanjut dan buat temujanji viewing?`)}`;
 let area='Semua';
-$('areas').innerHTML=AREAS.map(a=>`<button class="chip" type="button" data-a="${esc(a)}" aria-pressed="${a===area}">${esc(a)} <span>${a==='Semua'?L.length:L.filter(x=>x.g===a).length}</span></button>`).join('');
-$('count').textContent=L.length;
+/* st:'RENTED' = unit dah tak available. Kad kekal tapi gelap, tanpa Apply dan Share. */
+let ada=L.filter(x=>!x.st);
+const tutup={RENTED:'Unit ini dah disewa'};
+const chip=()=>$('areas').innerHTML=AREAS.map(a=>`<button class="chip" type="button" data-a="${esc(a)}" aria-pressed="${a===area}">${esc(a)} <span>${ada.filter(x=>a==='Semua'||x.g===a).length}</span></button>`).join('');
+chip();$('count').textContent=ada.length;
 const card=x=>{
  const specs=[x.b?`${x.b} bilik`:'',x.ba?`${x.ba} bilik air`:'',x.sq?`${x.sq.toLocaleString('en-MY')} sqft`:'',x.f].filter(Boolean).map(s=>`<span>${esc(s)}</span>`).join('');
- return `<article class="card" id="${x.c}">
+ return `<article class="card${x.st?' tutup':''}" id="${x.c}">
   <div class="ph"><div class="strip" tabindex="0" aria-label="Gambar ${esc(x.t)}"></div>
   <span class="code">${x.c}</span>
   ${x.n>1?`<button class="nav p" type="button" aria-label="Gambar sebelum">‹</button><button class="nav n" type="button" aria-label="Gambar seterusnya">›</button>`:''}
-  <span class="cnt">1/${x.n}</span></div>
+  ${x.st?`<span class="cop"><b>${x.st}</b></span>`:''}<span class="cnt">1/${x.n}</span></div>
   <div class="body">
    <div class="price">${rm(x.p)}<span>/bulan</span>${x.nego?'<span class="tag">Boleh runding</span>':''}</div>
    <h3>${esc(x.t)}</h3>
    <div class="loc">${esc(x.type)} · ${esc(x.a)}</div>
    <div class="specs">${specs}</div>
-   <div class="avail">Tarikh masuk: ${esc(x.av)}</div>
+   <div class="avail">${x.st?tutup[x.st]:`Tarikh masuk: ${esc(x.av)}`}</div>
    <ul>${x.h.map(s=>`<li>${esc(s)}</li>`).join('')}</ul>
    ${x.tm?`<div class="terms">${esc(x.tm)}</div>`:''}
-   <div class="acts"><button class="apply" type="button" data-c="${x.c}">Apply ${x.c}</button>${Kit.butang(x.c)}</div>
+   ${x.st?'':`<div class="acts"><button class="apply" type="button" data-c="${x.c}">Apply ${x.c}</button>${Kit.butang(x.c)}</div>`}
   </div></article>`;
 };
 const order=['Shah Alam','Klang','PJ','Puchong','Cyberjaya & Putrajaya','Bangi','Puncak Alam','Tropicana Aman','Kajang','Semenyih','Sepang','Kuala Lumpur','Ampang','Selayang & Gombak','Seri Kembangan & Cheras Selatan','Bandar Saujana Putra','Bandar Rimbayu','Subang Jaya & Sunway','Telok Panglima Garang'];
@@ -570,11 +583,12 @@ function draw(){
  const bd=+$('beds').value||0, so=$('sort').value;
  let r=L.filter(x=>(area==='Semua'||x.g===area)&&x.p>=lo&&x.p<=hi&&(!bd||(bd===4?x.b>=4:x.b===bd))&&cari.lulus(x));
  r.sort(so==='asc'?(a,b)=>a.p-b.p:so==='desc'?(a,b)=>b.p-a.p:(a,b)=>order.indexOf(a.g)-order.indexOf(b.g));
+ {const x=r.filter(u=>u.st);r=r.filter(u=>!u.st);x.forEach((u,i)=>r.splice(Math.min(r.length,5+i*9),0,u))}      // unit tutup diselang supaya orang nampak ada yang dah disewa
  if(io)io.disconnect();
  $('list').innerHTML=r.map(card).join('');
  [...$('list').children].forEach(a=>io?io.observe(a):near(a,true));
  $('empty').hidden=r.length>0;$('emptyt').textContent=cari.tiada('unit')||'Tiada unit yang padan. Cuba perkataan, kawasan atau bajet lain.';
- $('shown').textContent=`Menunjukkan ${r.length} daripada ${L.length} unit`+(cari.nota?` · ${cari.nota}`:'');
+ $('shown').textContent=`Menunjukkan ${r.filter(x=>!x.st).length} daripada ${ada.length} unit`+(cari.nota?` · ${cari.nota}`:'')+(r.some(x=>x.st)?` · ${r.filter(x=>x.st).length} dah disewa`:'');
  rows=r.map(x=>({Kod:x.c,Unit:x.t,Kawasan:x.a,Sewa:rm(x.p),Bilik:x.b||'Hubungi','Bilik air':x.ba||'Hubungi',Furnishing:x.f,'Tarikh masuk':x.av,WhatsApp:msg(x)}));
 }
 $('areas').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;area=b.dataset.a;document.querySelectorAll('#areas .chip').forEach(c=>c.setAttribute('aria-pressed',c===b));draw()});
@@ -658,7 +672,7 @@ function formAp(k){
   const lines=[...f.elements].filter(el=>el.name).map(el=>`${el.name}: ${dmy(el.value.trim())||'-'}`);
   const text=`Salam Fariz, saya nak apply *${x.c}* (${x.t}, ${rm(x.p)}/bulan).\n\n${F.head}\nKod listing: ${x.c}\n${lines.join('\n')}`;
   const url=`https://wa.me/${WA}?text=${encodeURIComponent(text)}`;
-  window.open(url,'_blank','noopener');
+  window.open(url,'_blank','noopener');catat('hantar',x.c);
   apb.innerHTML=`<div class="done">
    <h3 style="font-size:22px">Hampir siap!</h3>
    <p style="margin:0">Tenant profile anda untuk <b>${x.c}</b> dibuka dalam WhatsApp. Pastikan anda tekan <b>Send</b>.</p>
@@ -667,7 +681,7 @@ function formAp(k){
   </div>`;
  };
 }
-$('list').addEventListener('click',e=>{const b=e.target.closest('.apply');if(b)openAp(L.find(x=>x.c===b.dataset.c))});
+$('list').addEventListener('click',e=>{const b=e.target.closest('.apply');if(b){catat('apply',b.dataset.c);openAp(L.find(x=>x.c===b.dataset.c))}});
 apb.addEventListener('click',e=>{const b=e.target.closest('.pick button');if(b)formAp(b.dataset.k)});
 $('apx').onclick=()=>ap.close();
 ap.addEventListener('click',e=>{if(e.target===ap)ap.close()});
@@ -697,13 +711,13 @@ $('inqf').onsubmit=e=>{
  const ln=id=>[...$(id).querySelectorAll('input,select')].map(el=>`▪️ ${el.name} : ${dmy(el.value.trim())||'-'}`).join('\n');
  const text=`Salam Fariz, saya nak cari rumah sewa.\n\n*DETAIL SEWAAN*\n${ln('inq1')}\n\n*TENANT PROFILE*\n${ln('inq2')}`;
  const url=`https://wa.me/${WA}?text=${encodeURIComponent(text)}`;
- window.open(url,'_blank','noopener');
+ window.open(url,'_blank','noopener');catat('hantar','INQUIRY');
  const s=$('inqsent');
  s.innerHTML=`Inquiry anda dibuka dalam WhatsApp. Pastikan anda tekan <b>Send</b>. <a href="${url}" target="_blank" rel="noopener">WhatsApp tak terbuka? Tekan sini</a>`;
  s.hidden=false;
 };
 /* ---- Share: ayat ikut gaya Threads Fariz, pendek dan fakta listing sahaja ---- */
-Kit.pasangShare({asal:'https://fariz-corent.pages.dev',cari:c=>L.find(x=>x.c===c),gambar:x=>Array.from({length:x.n},(_,i)=>`img/${x.c}-${i+1}.jpg`),
+Kit.pasangShare({catat:(a,k)=>catat(a,k),asal:'https://fariz-corent.pages.dev',cari:c=>L.find(x=>x.c===c),gambar:x=>Array.from({length:x.n},(_,i)=>`img/${x.c}-${i+1}.jpg`),
  ayat:x=>{
   const j=x.type.toLowerCase(),b=[x.b&&`${x.b} bilik`,x.ba&&`${x.ba} bilik air`].filter(Boolean).join(', '),f=x.f?x.f.charAt(0).toLowerCase()+x.f.slice(1):'',m=/hubungi/i.test(x.av)?'':/^[A-Z]\w+ \d{4}$/.test(x.av)?`Boleh masuk ${x.av}`:`Tarikh masuk: ${x.av}`;
   const s=(...a)=>a.filter(Boolean).join('\n');
@@ -713,6 +727,12 @@ Kit.pasangShare({asal:'https://fariz-corent.pages.dev',cari:c=>L.find(x=>x.c===c
  }});
 addEventListener('claude:export',e=>e.detail.setRows('#list',rows));
 draw();
+const catat=Kit.kira('corent');
+/* Semakan harian: unit yang agent dah tutup digelapkan sendiri tanpa deploy */
+Kit.statusCorent().then(s=>{
+ const beza=L.filter(x=>s[x.c]&&s[x.c] in tutup&&x.st!==s[x.c]);if(!beza.length)return;
+ beza.forEach(x=>x.st=s[x.c]);ada=L.filter(x=>!x.st);chip();$('count').textContent=ada.length;draw();
+});
 }
 </script>
 </body>

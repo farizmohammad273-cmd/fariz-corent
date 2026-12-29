@@ -75,6 +75,32 @@ function pasangCari({tempat,list,teks,min,contoh,draw}){
  return a;
 }
 
+/* ---------- Kiraan pelawat tanpa nama ----------
+   ID rawak pada phone sahaja. Tiada nama, telefon, IP atau isi borang. Tidak dikira semasa draf (localhost). */
+const API='https://script.google.com/macros/s/AKfycbz7xuoF_mdkcUyusSppD6Mj0VgjLZ7i5XkJ74EHXK8G18FfG6UWfJjGFVajM2YR2bh8/exec';
+const DRAF=/^(localhost|127\.0\.0\.1)?$/.test(location.hostname),par=new URLSearchParams(location.search);
+const rawak=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,8);
+/* Sumber: tanda pada link Share (?s=threads), utm_source, kemudian laman asal */
+const sumber=(()=>{
+ const u=par.get('s')||par.get('utm_source');if(u)return u.replace(/[^\w.-]/g,'').slice(0,40).toLowerCase();
+ let h='';try{h=document.referrer?new URL(document.referrer).hostname.replace(/^(www|m|l|lm|out)\./,''):''}catch{}
+ return !h||h===location.hostname?'Terus':((h.match(/facebook|instagram|threads|tiktok|google|whatsapp|telegram|youtube/)||[])[0]||h.slice(0,40));
+})();
+function kira(laman){
+ let id;try{id=localStorage.getItem(laman+'-p')||rawak();localStorage.setItem(laman+'-p',id)}catch{id=rawak()}
+ const sesi=rawak(),pernah=new Set();let g=[];
+ const hantar=()=>{if(g.length)navigator.sendBeacon(API,JSON.stringify({a:'ev',w:laman,p:id,s:sesi,r:sumber,m:matchMedia('(pointer:coarse)').matches?1:0,e:g.splice(0,40)}))};
+ const catat=(a,k='')=>{if(DRAF||pernah.has(a+k))return;pernah.add(a+k);g.push([a,k])};
+ setInterval(hantar,20000);addEventListener('pagehide',hantar);document.addEventListener('visibilitychange',()=>{if(document.hidden)hantar()});
+ const t=new IntersectionObserver(v=>v.forEach(e=>{clearTimeout(e.target.tm);if(e.isIntersecting)e.target.tm=setTimeout(()=>catat('lihat',e.target.closest('.card')?.id),1500)}),{threshold:.7});
+ const pantau=()=>{t.disconnect();document.querySelectorAll('.card .ph').forEach(p=>t.observe(p))};
+ new MutationObserver(pantau).observe(document.getElementById('list'),{childList:true});pantau();
+ catat('lawat',/^[rpst]\d{3}$/i.test(par.get('q')||'')?par.get('q').toUpperCase():'');
+ return catat;
+}
+/* Status unit CoRent dari semakan harian. Gagal = website guna status dalam fail. */
+const statusCorent=()=>fetch(API,{method:'POST',body:'{"a":"corentStatus"}'}).then(r=>r.json()).then(j=>j.ok?j.data:{}).catch(()=>({}));
+
 /* ---------- Share ---------- */
 const IS='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3m0 0L7.5 7.5M12 3l4.5 4.5M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/></svg>';
 const butang=c=>`<button class="kongsi" type="button" data-kongsi="${c}">${IS} Share ${c}</button>`;
@@ -90,9 +116,9 @@ function pasangShare(o){
  document.body.appendChild(d);
  const $=s=>d.querySelector(s),ta=$('textarea'),st=$('.st');
  const asal=/^(localhost|127\.0\.0\.1)?$/.test(location.hostname)?o.asal:location.origin;
- let link='',ay=[],n=0,fail=[],giliran=0;
- const penuh=()=>`${ta.value.trim()}\n\n${link}`;
- const kemas=()=>{$('[data-t]').href=`https://www.threads.net/intent/post?text=${encodeURIComponent(ta.value.trim())}&url=${encodeURIComponent(link)}`;$('[data-w]').href=`https://wa.me/?text=${encodeURIComponent(penuh())}`};
+ let kod='',link='',ay=[],n=0,fail=[],giliran=0;
+ const penuh=()=>`${ta.value.trim()}\n\n${link}?s=share`;
+ const kemas=()=>{$('[data-t]').href=`https://www.threads.net/intent/post?text=${encodeURIComponent(ta.value.trim())}&url=${encodeURIComponent(link+'?s=threads')}`;$('[data-w]').href=`https://wa.me/?text=${encodeURIComponent(`${ta.value.trim()}\n\n${link}?s=whatsapp`)}`};
  const salin=async(s,m)=>{
   try{await navigator.clipboard.writeText(s)}
   catch{const e=Object.assign(document.createElement('textarea'),{value:s});d.appendChild(e);e.select();const ok=document.execCommand('copy');e.remove();if(!ok){st.textContent='Tak dapat salin. Tekan lama pada ayat untuk salin sendiri.';return}}
@@ -102,7 +128,7 @@ function pasangShare(o){
   const g=++giliran;
   link=`${asal}/p/${x.c}`;ay=o.ayat(x);n=0;fail=[];ta.value=ay[0];st.textContent='';
   $('h2').textContent=`Share ${x.c}`;$('.aph p').textContent=x.t;$('.lagi').hidden=ay.length<2;$('[data-g]').hidden=true;
-  kemas();d.showModal();d.scrollTop=0;
+  kod=x.c;kemas();d.showModal();d.scrollTop=0;
   if(!navigator.canShare)return;
   // Gambar disediakan awal supaya menu share terus keluar bila ditekan
   const r=(await Promise.allSettled(o.gambar(x).slice(0,4).map(jpeg))).filter(q=>q.value).map((q,i)=>new File([q.value],`${x.c}-${i+1}.jpg`,{type:'image/jpeg'}));
@@ -112,14 +138,15 @@ function pasangShare(o){
  ta.addEventListener('input',kemas);
  $('.lagi').onclick=()=>{ta.value=ay[n=(n+1)%ay.length];kemas()};
  $('[data-a]').onclick=()=>salin(penuh(),'Ayat dan link dah disalin.');
- $('[data-l]').onclick=()=>salin(link,'Link dah disalin.');
+ $('[data-l]').onclick=()=>salin(link+'?s=share','Link dah disalin.');
  $('[data-g]').onclick=()=>{
   salin(penuh(),'Ayat dah disalin. Kalau ayat tak keluar dalam app, paste sahaja.');
   navigator.share({files:fail,text:penuh()}).catch(()=>{});
  };
+ $('.ba').addEventListener('click',()=>o.catat&&o.catat('share',kod));
  $('.x').onclick=()=>d.close();
  d.addEventListener('click',e=>{if(e.target===d)d.close()});
  document.addEventListener('click',e=>{const b=e.target.closest('[data-kongsi]');if(b)buka(o.cari(b.dataset.kongsi))});
 }
-window.Kit={pasangCari,pasangShare,butang,carian};
+window.Kit={pasangCari,pasangShare,butang,carian,kira,sumber,statusCorent};
 })();
